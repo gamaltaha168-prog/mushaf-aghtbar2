@@ -1,0 +1,184 @@
+
+٢اختبار 2 تسميع شفهى
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مصحف التسميع والاختبارات الذكي</title>
+    <style>
+        body{font-family:'Segoe UI',sans-serif;background:#f4f1ea;color:#333;text-align:center;padding:20px;margin:0}
+        .container{max-width:850px;margin:0 auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);border:2px solid #c5a880}
+        .box-container{display:flex;justify-content:center;gap:15px;margin:15px 0;flex-wrap:wrap}
+        .box{display:flex;flex-direction:column;align-items:flex-start}
+        .inp{padding:6px;font-size:14px;border:1px solid #c5a880;border-radius:5px;width:200px;box-sizing:border-box}
+        select{padding:8px;font-size:15px;border-radius:5px;border:1px solid #c5a880;width:200px;background:#fafafa}
+        .controls{margin-bottom:20px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center}
+        button{background:#2c5e43;color:#fff;border:none;padding:10px 15px;font-size:14px;border-radius:5px;cursor:pointer;font-weight:bold;transition:0.3s}
+        button.sec{background:#c5a880;color:#333}
+        button.quiz-btn{background:#e67e22;color:#fff}
+        .err-badge{background:#e53935;color:#fff;padding:10px 15px;border-radius:5px;font-weight:bold;font-size:14px}
+        .audio-section{margin:15px 0;background:#f9f8f3;padding:10px;border-radius:8px;border:1px dashed #c5a880;display:flex;flex-direction:column;align-items:center;gap:10px}
+        .quiz-section{background:#fff3cd;border:1px solid #ffeeba;padding:15px;border-radius:8px;margin:15px 0;display:none}
+        audio{height:35px}
+        .text-area{font-size:26px;line-height:2.3;text-align:justify;padding:15px;background:#fffdf9;border-radius:8px}
+        .marker{display:block;background:#f0ede4;color:#786549;font-size:13px;font-weight:bold;padding:4px;margin:10px 0;border-right:4px solid #c5a880;text-align:right}
+        .aya{cursor:pointer;background:#e2e8f0;color:#e2e8f0;padding:2px 4px;border-radius:4px;user-select:none;display:inline}
+        .aya.rev{background:transparent;color:#2c5e43}
+        .aya.play{background:#ffe082!important;color:#000!important}
+        .aya.has-error{border-bottom:3px double #e53935}
+        .num{color:#c5a880;font-size:20px;margin:0 4px;cursor:pointer}
+        .basmala{color:#2c5e43;font-size:30px;margin-bottom:15px;text-align:center}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>مصحف التسميع التفاعلي ونظام الاختبارات</h2>
+    <div class="box-container">
+        <div class="box">
+            <label>البحث عن السورة:</label>
+            <input type="text" class="inp" placeholder="اكتب اسم السورة..." oninput="srch(this.value)">
+            <select id="selS" onchange="loadS(this.value)" style="margin-top:5px;"><option>جاري التحميل...</option></select>
+        </div>
+        <div class="box">
+            <label>القارئ المساعد:</label>
+            <div style="height:29px;"></div>
+            <select id="selR" onchange="updR()">
+                <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                 <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+                 <option value="ar.abdulsamad">عبد الباسط عبد الصمد(مجود)</option>
+                <option value="ar.husary">محمود خليل الحصري</option> 
+                <option value="ar.mahermuaiqly">ماهر المعيقلى</option>
+                <option value="ar.abdullahbasfar"> عبدالله بصفر </option>
+                 <option value="ar.hudhaify">عبد الرحمن الحزيفى  </option> 
+                 <option value="ar.yasseraldossari">ياسر الدوسرى</option>
+                  <option value="ar.ahmedajamy">احمد العجمى</option>  
+                  <option value="ar.saoodshuraym">سعود الشريم</option> 
+                  <option value="ar.abdurrahmaansudais">عبد الرحمن السديسى</option>
+                 <option value="ar.muhammadayyoub-2">محمد ايوب </option> 
+                 <option value="ar.muhammadjibreel">محمد جبريل</option>
+                 <option value="ar.aymanswoaid">ايمن سويد</option>
+                 <option value="ar.parhizgar">بارهيز  جار </option>
+                 <option value="ar.minshawimujawwad">محمد صديق  المنشاوى (مجود)</option>
+                 <option value="ar.husarymujawwad">محمود خليل  الحصرى (مجود)</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="togB" onclick="togV()"> 🙈 إخفاء الكل للتسميع</button>
+        <button class="sec" onclick="playF()">▶️ تشغيل كامل السورة</button>
+        <button class="quiz-btn" onclick="startQuiz()"> ابدأ اختباراً عشوائياً</button>
+        <span class="err-badge" id="errCount">❌ الأخطاء: 0</span>
+        <button class="sec" onclick="resetErr()"> 🔄 تصفير</button>
+    </div>
+
+    <!-- لوحة نظام الاختبار التلقائي -->
+    <div id="quizArea" class="quiz-section">
+        <h3 style="margin-top:0; color:#d35400;"> اختبار الحفظ التلقائي</h3>
+        <p>تذكر واقرأ الآية التالية للآية المعروضة أدناه:</p>
+        <div id="quizQuestion" style="font-size:22px; font-weight:bold; margin:10px 0; color:#2c3e50;"></div>
+        <div id="quizControls">
+            <button onclick="revealQuizAnswer()" style="background:#2980b9;">️ اكشف الآية التالية</button>
+            <button onclick="playQuizAudio()" style="background:#27ae60;"> استمع للآية التالية</button>
+            <button onclick="startQuiz()" class="sec"> آية عشوائية أخرى</button>
+        </div>
+    </div>
+
+    <div class="audio-section">
+        <div>
+            <span style="font-size:12px;color:#666">صوت الشيخ المساعد:</span>
+            <audio id="aud" controls></audio>
+        </div>
+    </div>
+
+    <div id="load" style="display:none;font-style:italic;color:#666">جاري جلب البيانات...</div>
+    <div class="text-area" id="qContainer"></div>
+</div>
+
+<script>
+    const sSel=document.getElementById('selS'),rSel=document.getElementById('selR'),qCont=document.getElementById('qContainer');
+    const aud=document.getElementById('aud'),togB=document.getElementById('togB'),ld=document.getElementById('load'),errC=document.getElementById('errCount');
+    const quizArea=document.getElementById('quizArea'),quizQuestion=document.getElementById('quizQuestion');
+    
+    let sList = new Array(), sData=null, pIdx=-1, fPlay=false, hid=false, errors=0, quizNextIdx=-1;
+
+    window.onload=async()=>{
+        try{
+            const r=await fetch('https://api.alquran.cloud/v1/surah');
+            const res=await r.json();
+            if(res.code===200){sList=res.data;fill(sList);loadS(1)}
+        }catch(e){alert("تأكد من اتصال الإنترنت")}
+    };
+    function fill(l){
+        sSel.innerHTML='';
+        if(!l.length){sSel.innerHTML='<option>لا توجد نتائج</option>';return}
+        l.forEach(s=>{let o=document.createElement('option');o.value=s.number;o.text=`${s.number}.  ${s.name}`;sSel.appendChild(o)});
+    }
+    function srch(k){
+        let cl=k.trim().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه');
+        let f=sList.filter(s=>s.name.replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').includes(cl)||s.number.toString().includes(cl));
+        fill(f);if(f.length>0){sSel.value=f.number;loadS(f.number)}
+    }
+    async function loadS(n){
+        if(!n)return;stopA();resetErr();quizArea.style.display='none';ld.style.display='block';qCont.innerHTML='';
+        try{
+            const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,${rSel.value}`);
+            const res=await r.json();
+            if(res.code===200){
+                sData=res.data[0].ayahs.map((a,i)=>({num:a.numberInSurah,txt:a.text,aud:res.data[1].ayahs[i].audio,juz:a.juz,hz:Math.ceil(a.hizbQuarter/4)}));
+                render(n);hid=false;togB.innerHTML=" 🙈 إخفاء الكل للتسميع";
+            }
+        }catch(e){qCont.innerHTML='<p style="color:red">حدث خطأ في التحميل</p>'}
+        finally{ld.style.display='none'}
+    }
+    function render(n){
+        let h='',lJ=null,lH=null;
+        if(n!=1&&n!=9)h+=`<div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+        sData.forEach((a,i)=>{
+            let t=a.txt;if(n!=1&&a.num===1)t=t.replace(/^بِسْمِ\s+اللَّهِ\s+الرَّحْمَٰنِ\s+الرَّحِيمِ\s*/,"").replace(/^بِسْمِ\s+اللهِ\s+الرَّحْمٰنِ\s+الرَّحِيْمِ\s*/,"");
+            if(a.juz!==lJ||a.hz!==lH){h+=`<div class="marker"> [ الجزء ${a.juz} | الحزب ${a.hz} ]</div>`;lJ=a.juz;lH=a.hz}
+            h+=`<span class="aya" id="a-${i}" onclick="clickAya(this)">${t}</span><span class="num" onclick="playA(${i})">﴿${a.num}﴾</span> `;
+        });
+        qCont.innerHTML=h;
+        const ay=document.querySelectorAll('.aya');ay.forEach(a=>hid?a.classList.remove('rev'):a.classList.add('rev'));
+    }
+    function startQuiz(){
+        if(!sData||sData.length<=1){alert("السورة قصيرة جداً أو لم تُحمّل بعد.");return}
+        stopA();
+        let randIdx=Math.floor(Math.random()*(sData.length-1));
+        quizNextIdx=randIdx+1;
+        quizQuestion.innerHTML=`"${sData[randIdx].txt}" ﴿${sData[randIdx].num}﴾`;
+        quizArea.style.display='block';
+        window.scrollTo({top:quizArea.offsetTop-20,behavior:'smooth'});
+    }
+    function revealQuizAnswer(){
+        if(quizNextIdx===-1)return;
+        const targetAya=document.getElementById(`a-${quizNextIdx}`);
+        if(targetAya){
+            targetAya.classList.add('rev');
+            window.scrollTo({top:targetAya.offsetTop-100,behavior:'smooth'});
+            targetAya.style.background="#ffe082";
+            setTimeout(()=>targetAya.style.background="transparent",3000);
+        }
+    }
+    function playQuizAudio(){if(quizNextIdx!==-1)hPlay(quizNextIdx)}
+    function clickAya(el){
+        if(!el.classList.contains('rev') && !el.classList.contains('has-error')){el.classList.add('has-error');errors++;errC.innerHTML=`❌ الأخطاء: ${errors}`}
+        el.classList.toggle('rev');
+    }
+    function resetErr(){errors=0;errC.innerHTML="❌ الأخطاء: 0";document.querySelectorAll('.aya').forEach(a=>a.classList.remove('has-error'))}
+    function togV(){const ay=document.querySelectorAll('.aya');hid=!hid;ay.forEach(a=>hid?a.classList.remove('rev'):a.classList.add('rev'));togB.innerHTML=hid?"️ 👁️ إظهار الكل":" 🙈 إخفاء الكل للتسميع"}
+    function playA(i){fPlay=false;hPlay(i)}
+    function hPlay(i){
+        document.querySelectorAll('.aya').forEach(a=>a.classList.remove('play'));
+        if(i>=0&&i<sData.length){pIdx=i;const e=document.getElementById(`a-${i}`);if(e){e.classList.add('rev','play')};aud.src=sData[i].aud;aud.play()}
+    }
+    function playF(){if(sData){fPlay=true;hPlay(0)}}
+    aud.onended=()=>{if(fPlay&&pIdx<sData.length-1)hPlay(pIdx+1);else document.querySelectorAll('.aya').forEach(a=>a.classList.remove('play'))};
+    function updateReciter(){if(sSel.value)loadS(sSel.value)}
+    function updR(){updateReciter()}
+    function stopA(){aud.pause();aud.src="";fPlay=false;document.querySelectorAll('.aya').forEach(a=>a.classList.remove('play'))}
+</script>
+</body>
+</html>
+
