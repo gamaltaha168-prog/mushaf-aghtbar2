@@ -1,0 +1,277 @@
+
+مصحف التسميع والاختبارات الذكي
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مصحف التسميع والاختبارات</title>
+    <style>
+        body{font-family:sans-serif;background:#f4f1ea;color:#333;text-align:center;padding:15px;margin:0}
+        .container{max-width:1200px;margin:0 auto;height: 600px;
+            background-image: url(https://i.pinimg.com/474x/75/a7/d0/75a7d06330d07c217d30e44be5161b97.jpg);
+            background-repeat: no-repeat;
+             background-size: cover;
+             padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);border:2px solid #c5a880}
+        .box-container{display:flex;justify-content:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+        .box{display:flex;flex-direction:column;align-items:flex-start}
+        .inp,select{padding:6px;font-size:14px;border:1px solid #c5a880;border-radius:5px;width:180px;box-sizing:border-box}
+        .controls{margin-bottom:15px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;align-items:center}
+        button{background:#2c5e43;color:#fff;border:none;padding:8px 12px;font-size:13px;border-radius:5px;cursor:pointer;font-weight:bold}
+        button.sec{background:#c5a880;color:#333}
+        .err-badge{background:#e53935;color:#fff;padding:8px 12px;border-radius:5px;font-weight:bold;font-size:13px}
+        .quiz-section{background:#fff3cd;border:1px solid #ffeeba;padding:12px;border-radius:8px;margin:10px 0;display:none}
+        .write-input{width:90%;max-width:400px;padding:8px;font-size:16px;border:2px solid #c5a880;border-radius:5px;text-align:center}
+        .text-area{font-size:24px;line-height:2.2;text-align:justify;padding:15px;border-radius:12px;border:2px solid #c5a880;}
+        .marker{display:block;background:#f7dc8b;color:#786549;font-size:12px;font-weight:bold;padding:4px;margin:10px 0;border-right:4px solid #c5a880;text-align:right}
+        .aya{cursor:pointer;background:#e2e8f0;color:#e2e8f0;padding:2px 4px;border-radius:4px;user-select:none;display:inline}
+        .aya.rev{background:transparent;color:#2c5e43}
+        .aya.play{background:#ffe082!important;color:#000!important}
+        .aya.has-error{border-bottom:3px double #e53935}
+        .num{color:#c5a880;font-size:18px;margin:0 4px;cursor:pointer}
+        .basmala{color:#2c5e43;font-size:26px;margin-bottom:10px;text-align:center;}
+     
+.audio-player {
+            width: 90%;
+            margin-bottom: 15px;
+            background-color: #885010;
+            margin-top: 10px;
+            margin-right: 50px;
+           
+        }
+        audio{
+            width: 100%;
+             margin-top: 5px;
+            outline: none; margin-bottom: 5px;
+        }
+     #btnToTop {
+    display: none; /* مخفي افتراضياً */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    font-size: 24px;
+    border: none;
+    outline: none;
+    background-color: #2e7d32; /* نفس لون برنامجك الأخضر */
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%; /* شكل دائري */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    width: 50px;
+    height: 50px;
+    line-height: 20px;
+}
+
+#btnToTop:hover {
+    background-color:yellow;
+}
+#changeColorButton{
+   margin-top: 5px;
+     border-radius: 50%;
+
+}
+</style>
+
+</head>
+
+<body><button onclick="topFunction()" id="btnToTop" title="العودة للأعلى">⬆</button>
+<div class="container">
+   <div>
+        <button id="changeColorButton">☀️</button></div>
+    <h2>مصحف التسميع والاختبارات الذكي</h2> 
+    <div class="box-container">
+        <div class="box">
+            <label>البحث عن السورة:</label>
+            <input type="text" class="inp" placeholder="اسم السورة..." oninput="srch(this.value)">
+            <select id="selS" onchange="loadS(this.value)" style="margin-top:5px;"><option>جاري التحميل...</option></select>
+        </div>
+        <div class="box">
+            <label>القارئ:</label>
+            <div style="height:25px;"></div>
+            <select id="selR" onchange="loadS(sSel.value)">
+               <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                 <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+                 <option value="ar.abdulsamad">عبد الباسط عبد الصمد(مجود)</option>
+                <option value="ar.husary">محمود خليل الحصري</option> 
+                <option value="ar.mahermuaiqly">ماهر المعيقلى</option>
+                <option value="ar.abdullahbasfar"> عبدالله بصفر</option>
+                 <option value="ar.hudhaify">عبد الرحمن الحزيفى  </option> 
+                 <option value="ar.yasseraldossari">ياسر الدوسرى</option>
+                  <option value="ar.ahmedajamy">احمد العجمى</option>  
+                  <option value="ar.saoodshuraym">سعود الشريم</option> 
+                  <option value="ar.abdurrahmaansudais">عبد الرحمن السديسى</option>
+                 <option value="ar.muhammadayyoub-2">محمد ايوب </option> 
+                 <option value="ar.muhammadjibreel">محمد جبريل</option>
+                 <option value="ar.aymanswoaid">ايمن سويد</option>
+                 <option value="ar.parhizgar">بارهيز  جار </option>
+                 <option value="ar.minshawimujawwad">محمد صديق  المنشاوى (مجود)</option>
+                 <option value="ar.husarymujawwad">محمود خليل  الحصرى (مجود)</option>
+            </select>
+        </div>
+    </div>
+    <div class="controls">
+        <button id="togB" onclick="togV()"> 🙈 إخفاء الكل للتسميع</button>
+        <button class="sec" onclick="playF()">▶️ تشغيل كامل السورة</button>
+        <button style="background:#e67e22;color:#fff" onclick="startQuiz()"> اختبار عشوائي</button>
+        <span class="err-badge" id="errC">❌ الأخطاء: 0</span>
+        <button class="sec" onclick="resetErr()"> 🔄 تصفير</button>
+    </div>
+    <div id="quizArea" class="quiz-section">
+        <h4 style="margin:0 0 5px 0;color:#d35400;"> اختبار الحفظ</h4>
+        <div style="margin-bottom:8px">
+            <label><input type="radio" name="qm" value="rec" checked onchange="swQM()"> شفهي</label>
+            <label><input type="radio" name="qm" value="wrt" onchange="swQM()"> كتابة</label>
+        </div>
+        <div id="qQuest" style="font-size:18px;font-weight:bold;margin:5px 0"></div>
+        <div id="wArea" style="display:none;margin:8px 0">
+            <input type="text" id="qInp" class="write-input" placeholder="اكتب الآية التالية بدون تشكيل..." onkeypress="if(event.key==='Enter')chkWrt()">
+            <button onclick="chkWrt()" style="background:#8e44ad;margin-top:5px">✔️ تحقق</button>
+        </div>
+        <div id="resB" style="font-size:15px;font-weight:bold;margin:5px 0;padding:5px;border-radius:5px;display:none"></div>
+        <div style="margin-top:10px;">
+            <button id="revB" onclick="revQAns()" style="background:#2980b9;">️ اكشف الآية</button>
+            <button onclick="playQAud()" style="background:#27ae60;"> استمع للآية</button>
+            <button onclick="startQuiz()" class="sec"> آية أخرى</button>
+        </div>
+    </div></div>
+     <div class="audio-player">
+        <audio id="aud" controls>
+            متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+    </div>
+    <!-- <div style="margin:10px 0"><audio id="aud" controls></audio></div>-->
+    <div class="text-area" id="qContainer"></div>
+
+<script>
+    const sSel=document.getElementById('selS'),rSel=document.getElementById('selR'),qCont=document.getElementById('qContainer');
+    const aud=document.getElementById('aud'),togB=document.getElementById('togB'),errC=document.getElementById('errC');
+    const quizArea=document.getElementById('quizArea'),qQuest=document.getElementById('qQuest'),wArea=document.getElementById('wArea');
+    const qInp=document.getElementById('qInp'),resB=document.getElementById('resB'),revB=document.getElementById('revB');
+    let sList=new Array(),sData=null,pIdx=-1,fPlay=false,hid=false,errors=0,qNextIdx=-1;
+
+    window.onload=async()=>{
+        try{
+            const r=await fetch('https://api.alquran.cloud/v1/surah');
+            const res=await r.json();
+            if(res.code===200){sList=res.data;fill(sList);loadS(1)}
+        }catch(e){alert("تأكد من الاتصال بالإنترنت")}
+    };
+    function fill(l){
+        sSel.innerHTML='';
+        l.forEach(s=>{let o=document.createElement('option');o.value=s.number;o.text=`${s.number}.  ${s.name}`;sSel.appendChild(o)});
+    }
+    function srch(k){
+        let cl=k.trim().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه');
+        let f=sList.filter(s=>s.name.replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').includes(cl)||s.number.toString().includes(cl));
+        fill(f);if(f.length>0){sSel.value=f[0].number;loadS(f[0].number)}
+    
+    }
+    async function loadS(n){
+        if(!n)return;stopA();resetErr();quizArea.style.top='none';qCont.innerHTML='جاري التحميل...';
+        try{
+            const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/${rSel.value}`);
+            const res=await r.json();
+            if(res.code===200 && res.data && res.data.ayahs){
+                sData=res.data.ayahs.map((a,i)=>({num:a.numberInSurah,txt:a.text,aud:a.audio,juz:a.juz,hz:Math.ceil(a.hizbQuarter/4)}));
+                render(n);hid=false;togB.innerHTML=" 🙈 إخفاء الكل للتسميع";
+            }
+        }catch(e){qCont.innerHTML='<p style="color:red">حدث خطأ في التحميل</p>'}
+    }
+    function render(n){
+        let h='',lJ=null,lH=null;if(n!=1&&n!=9)h+=`<div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+        sData.forEach((a,i)=>{
+            let t=a.txt;if(n!=1&&a.num===1)t=t.replace(/^بِسْمِ\s+اللَّهِ\s+الرَّحْمَٰنِ\s+الرَّحِيمِ\s*/,"").replace(/^بِسْمِ\s+اللهِ\s+الرَّحْمٰنِ\s+الرَّحِيْمِ\s*/,"");
+            if(a.juz!==lJ||a.hz!==lH){h+=`<div class="marker"> [ الجزء ${a.juz} | الحزب ${a.hz} ]</div>`;lJ=a.juz;lH=a.hz}
+            h+=`<span class="aya" id="a-${i}" onclick="clickAya(this)">${t}</span><span class="num" onclick="playA(${i})">﴿${a.num}﴾</span> `;
+        });
+        qCont.innerHTML=h;togV(true);
+    }
+    function startQuiz(){
+        if(!sData||sData.length<=1)return;stopA();resB.style.display='none';qInp.value='';
+        let rIdx=Math.floor(Math.random()*(sData.length-1));qNextIdx=rIdx+1;
+        qQuest.innerHTML=`"${sData[rIdx].txt}" ﴿${sData[rIdx].num}﴾`;quizArea.style.display='block';swQM();
+    }
+    function swQM(){
+        let m=document.querySelector('input[name="qm"]:checked').value;
+        wArea.style.display=m==='wrt'?'block':'none';revB.style.display=m==='rec'?'inline-block':'none';if(m==='rec')resB.style.display='none';
+    }
+    function clnT(t){return t.replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u0615-\u061A]/g,"").trim().replace(/\s+/g," ")}
+    function chkWrt(){
+        if(qNextIdx===-1||!qInp.value.trim())return;
+        let c=clnT(sData[qNextIdx].txt),u=clnT(qInp.value);resB.style.display='block';
+        if(u===c){resB.style.background='#d4edda';resB.style.color='#155724';resB.innerHTML=' إجابة صحيحة ومطابقة!';revQAns()}
+        else{resB.style.background='#f8d7da';resB.style.color='#721c24';resB.innerHTML='❌ هناك اختلاف، حاول مجدداً أو استمع للآية.'}
+    }
+    function revQAns(){
+        if(qNextIdx===-1)return;const tg=document.getElementById(`a-${qNextIdx}`);
+        if(tg){tg.classList.add('rev');window.scrollTo({top:tg.offsetTop-100,behavior:'smooth'});tg.style.background="#ffe082";setTimeout(()=>tg.style.background="transparent",3000)}
+    }
+    function playQAud(){if(qNextIdx!==-1)hPlay(qNextIdx)}
+    function clickAya(el){
+        if(!el.classList.contains('rev')&&!el.classList.contains('has-error')){el.classList.add('has-error');errors++;errC.innerHTML=`❌ الأخطاء: ${errors}`}
+        el.classList.toggle('rev');
+    }
+    function resetErr(){errors=0;errC.innerHTML="❌ الأخطاء: 0";document.querySelectorAll('.aya').forEach(a=>a.classList.remove('has-error'))}
+    function togV(fForce){
+        const ay=document.querySelectorAll('.aya');if(!fForce)hid=!hid;
+        ay.forEach(a=>hid?a.classList.remove('rev'):a.classList.add('rev'));
+        togB.innerHTML=hid?"️ 👁️ إظهار الكل":" 🙈 إخفاء الكل للتسميع";
+    }
+    function playA(i){fPlay=false;hPlay(i)}
+    function hPlay(i){
+        document.querySelectorAll('.aya').forEach(a=>a.classList.remove('play'));
+        if(i>=0&&i<sData.length){pIdx=i;const e=document.getElementById(`a-${i}`);if(e){e.classList.add('rev','play')}aud.src=sData[i].aud;aud.play()}
+    }
+
+function playF(){if(sData){fPlay=true;hPlay(0)}}
+aud.onended=()=>{if(fPlay&&pIdx<sData.length-1)hPlay(pIdx+1);else document.querySelectorAll('.aya').forEach(a=>a.classList.remove('play'))};
+function stopA(){aud.pause();aud.src="";fPlay=false;document.querySelectorAll('.aya').forEach(a=>a.classList.remove('play'))}
+
+// البحث عن الزر في الكود
+let mybutton = document.getElementById("btnToTop");
+
+// عندما ينزل المستخدم 100 بكسل للأسفل، يظهر الزر
+window.onscroll = function() { scrollFunction() };
+
+function scrollFunction() {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        mybutton.style.display = "block";
+    } else {
+        mybutton.style.display = "none";
+    }
+}
+
+// دالة العودة للأعلى عند الضغط
+function topFunction() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth' // صعود سلس وليس قفزة مفاجئة
+    });
+}
+// Function to change the background color of the body when the button is clicked
+/*document.getElementById("changeColorButton").addEventListener("click", function() {
+    const colors = ["#FF5733", "#33FF57", "#3357FF", "#F4F4F4", "#FFC300", "#2c3e50", "#500653","#83a593","#000"];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    document.body.style.backgroundColor = randomColor;
+  document.text-area.style.background = randomColor;
+ 
+});*/
+document.getElementById("changeColorButton").addEventListener("click", function() {
+    const colors = ["#FF5733", "#33FF57", "#3357FF", "#F4F4F4", "#FFC300", "#2c3e50", "#500653","#83a593","#000","#0414ee"];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    
+    document.body.style.backgroundColor = randomColor;
+    document.querySelector(".textarea").style.backgroundColor = randomColor; // تم التصحيح هنا
+});
+/*document.getElementById("changeColorButton").addEventListener("click", function() {
+    const colors = ["#FF5733", "#33FF57", "#3357FF", "#F4F4F4", "#FFC300", "#2c3e50", "#500653","#83a593","#000"];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    
+    
+    document.querySelector("textarea").style.backgroundColor = randomColor; // تم التصحيح هنا
+});*/
+</script>
+</body>
+</html>
+
